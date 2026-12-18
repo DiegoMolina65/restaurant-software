@@ -8,13 +8,15 @@ export interface MenuCategory {
   foods: Food[];
 }
 
-interface MenuFood {
+interface MenuFoodProps {
   categories?: MenuCategory[];
   onSelect?: (food: Food) => void;
+  cartQuantities?: Record<number, number>;
+  hasCartItems?: boolean;
 }
 
 const u = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=500&q=85`;
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=85`;
 
 const defaultCategories: MenuCategory[] = [
   {
@@ -27,21 +29,84 @@ const defaultCategories: MenuCategory[] = [
         name: "Hamburguesa Especial",
         description:
           "Carne premium a la parrilla, queso cheddar, lechuga fresca y nuestra salsa especial.",
-        image: u("1568901346375-23c9450c58cd")
+        longDescription:
+          "Medallón de 200 g de carne angus asada a las brasas, doble queso cheddar fundido, lechuga crocante, tomate maduro y nuestra salsa ahumada de la casa en pan brioche artesanal tostado con mantequilla.",
+        image: u("1568901346375-23c9450c58cd"),
+        price: 14.5,
+        category: "Platos fuertes",
+        prepTime: "15–20 min",
+        calories: 780,
+        servings: "1 persona",
+        tag: "Más pedido",
+        ingredients: [
+          "Carne angus 200 g",
+          "Queso cheddar",
+          "Pan brioche",
+          "Lechuga orgánica",
+          "Tomate maduro",
+          "Salsa especial"
+        ],
+        allergens: ["Gluten", "Lácteos", "Huevo"],
+        extras: [
+          { id: "bacon", name: "Tocineta ahumada crocante", price: 2.0 },
+          { id: "extra-cheddar", name: "Doble queso cheddar", price: 1.5 },
+          { id: "fries", name: "Papas rústicas con romero", price: 3.0 }
+        ]
       },
       {
         id: 5,
         name: "Lomo Saltado",
         description:
           "Jugosos trozos de carne salteados con cebolla, tomate, papas fritas y arroz.",
-        image: u("1512058564366-18510be2db19")
+        longDescription:
+          "Lomo fino de res flameado al wok a fuego alto con cebolla morada crocante, tomate fresco, salsa de soya y vinagre balsámico, servido con papas amarillas doradas y arroz blanco graneado.",
+        image: u("1512058564366-18510be2db19"),
+        price: 17.5,
+        category: "Platos fuertes",
+        prepTime: "18–22 min",
+        calories: 820,
+        servings: "1 persona",
+        tag: "Chef",
+        ingredients: [
+          "Lomo fino de res",
+          "Cebolla morada",
+          "Tomate",
+          "Cilantro fresco",
+          "Papas fritas",
+          "Arroz blanco"
+        ],
+        allergens: ["Soya"],
+        extras: [
+          { id: "fried-egg", name: "Huevo frito montado", price: 1.5 },
+          { id: "plantain", name: "Plátano maduro frito", price: 1.75 }
+        ]
       },
       {
         id: 6,
         name: "Churrasco a la Parrilla",
         description:
           "Corte jugoso de res al carbón, acompañado de papas rústicas y chimichurri casero.",
-        image: u("1600891964092-4316c288032e")
+        longDescription:
+          "Corte selecto de 300 g sellado sobre brasas de quebracho para conservar todos sus jugos, servido con papas rústicas al romero, vegetales asados y nuestro chimichurri de hierbas frescas.",
+        image: u("1600891964092-4316c288032e"),
+        price: 21.0,
+        category: "Platos fuertes",
+        prepTime: "20–25 min",
+        calories: 890,
+        servings: "1 persona",
+        tag: "Parrilla",
+        ingredients: [
+          "Churrasco 300 g",
+          "Sal marina en escamas",
+          "Papas rústicas",
+          "Romero fresco",
+          "Chimichurri casero"
+        ],
+        allergens: [],
+        extras: [
+          { id: "provolone", name: "Provolone fundido al orégano", price: 3.5 },
+          { id: "extra-chimi", name: "Porción extra de chimichurri", price: 1.0 }
+        ]
       }
     ]
   },
@@ -55,14 +120,55 @@ const defaultCategories: MenuCategory[] = [
         name: "Pizza Pepperoni",
         description:
           "Masa artesanal, salsa de tomate natural, mozzarella y pepperoni horneado.",
-        image: u("1628840042765-356cda07504e")
+        longDescription:
+          "Masa madre fermentada 48 horas y horneada a la piedra para lograr bordes aireados y crujientes, cubierta con salsa de tomate San Marzano, mozzarella fior di latte y rodajas de pepperoni ligeramente picante.",
+        image: u("1628840042765-356cda07504e"),
+        price: 16.0,
+        category: "Pizzas y pastas",
+        prepTime: "15–20 min",
+        calories: 920,
+        servings: "Para compartir",
+        tag: "Favorita",
+        ingredients: [
+          "Masa madre",
+          "Tomate San Marzano",
+          "Mozzarella fresca",
+          "Pepperoni",
+          "Orégano",
+          "Aceite de oliva"
+        ],
+        allergens: ["Gluten", "Lácteos"],
+        extras: [
+          { id: "burrata", name: "Centro de burrata fresca", price: 3.5 },
+          { id: "hot-honey", name: "Miel picante artesanal", price: 1.25 }
+        ]
       },
       {
         id: 3,
         name: "Pasta Alfredo",
         description:
           "Pasta italiana con pollo, crema de leche, queso parmesano y especias.",
-        image: u("1645112411341-6c4fd023714a")
+        longDescription:
+          "Fettuccine al dente salteado en salsa cremosa de mantequilla clarificada, crema fresca y parmesano estacionado 24 meses, coronado con pechuga de pollo a la parrilla y pimienta negra recién molida.",
+        image: u("1645112411341-6c4fd023714a"),
+        price: 15.0,
+        category: "Pizzas y pastas",
+        prepTime: "15 min",
+        calories: 710,
+        servings: "1 persona",
+        ingredients: [
+          "Fettuccine italiano",
+          "Pechuga de pollo",
+          "Crema de leche",
+          "Parmesano 24 meses",
+          "Ajo asado",
+          "Perejil fresco"
+        ],
+        allergens: ["Gluten", "Lácteos", "Huevo"],
+        extras: [
+          { id: "mushrooms", name: "Champiñones salteados", price: 2.0 },
+          { id: "garlic-bread", name: "Pan de ajo horneado", price: 2.25 }
+        ]
       }
     ]
   },
@@ -76,7 +182,27 @@ const defaultCategories: MenuCategory[] = [
         name: "Ensalada César",
         description:
           "Lechuga fresca, pollo a la plancha, queso parmesano y aderezo César.",
-        image: u("1546793665-c74683f339c1")
+        longDescription:
+          "Corazones de lechuga romana seleccionados cada mañana, pechuga de pollo marinada en hierbas a la plancha, crutones dorados al ajo, láminas de parmesano y aderezo César clásico preparado al momento.",
+        image: u("1546793665-c74683f339c1"),
+        price: 11.5,
+        category: "Ensaladas",
+        prepTime: "10 min",
+        calories: 430,
+        servings: "1 persona",
+        tag: "Ligera",
+        ingredients: [
+          "Lechuga romana",
+          "Pollo a la plancha",
+          "Láminas de parmesano",
+          "Crutones al ajo",
+          "Aderezo César"
+        ],
+        allergens: ["Gluten", "Lácteos", "Huevo", "Pescado"],
+        extras: [
+          { id: "avocado", name: "Aguacate en láminas", price: 2.0 },
+          { id: "extra-chicken", name: "Porción extra de pollo", price: 3.0 }
+        ]
       }
     ]
   },
@@ -90,14 +216,51 @@ const defaultCategories: MenuCategory[] = [
         name: "Torta de Chocolate",
         description:
           "Bizcocho húmedo de cacao, relleno de ganache y cubierto con chocolate semiamargo.",
-        image: u("1578985545062-69928b1d9587")
+        longDescription:
+          "Tres capas de bizcocho intenso de cacao ecuatoriano al 70%, intercaladas con ganache sedoso y bañadas en cobertura brillante de chocolate semiamargo. Ideal para acompañar con café.",
+        image: u("1578985545062-69928b1d9587"),
+        price: 7.5,
+        category: "Postres",
+        prepTime: "5 min",
+        calories: 520,
+        servings: "1 porción",
+        tag: "Irresistible",
+        ingredients: [
+          "Cacao 70%",
+          "Ganache de chocolate",
+          "Mantequilla",
+          "Azúcar mascabo",
+          "Vainilla natural"
+        ],
+        allergens: ["Gluten", "Lácteos", "Huevo"],
+        extras: [
+          { id: "ice-cream", name: "Bola de helado de vainilla", price: 2.0 },
+          { id: "berries", name: "Frutos rojos frescos", price: 1.75 }
+        ]
       },
       {
         id: 8,
         name: "Donas Glaseadas",
         description:
           "Donas recién horneadas con glaseado de vainilla y toppings de temporada.",
-        image: u("1551024601-bec78aea704b")
+        longDescription:
+          "Trío de donas esponjosas recién salidas de cocina, bañadas en glaseado artesanal de vainilla de Madagascar, chocolate tibio y crocantes de frutos secos.",
+        image: u("1551024601-bec78aea704b"),
+        price: 6.5,
+        category: "Postres",
+        prepTime: "5–8 min",
+        calories: 460,
+        servings: "3 unidades",
+        ingredients: [
+          "Masa brioche dulce",
+          "Glaseado de vainilla",
+          "Cacao",
+          "Toppings de temporada"
+        ],
+        allergens: ["Gluten", "Lácteos", "Huevo"],
+        extras: [
+          { id: "caramel-dip", name: "Salsa tibia de dulce de leche", price: 1.5 }
+        ]
       }
     ]
   },
@@ -111,14 +274,51 @@ const defaultCategories: MenuCategory[] = [
         name: "Limonada de la Casa",
         description:
           "Limón exprimido al momento, hielo y un toque de menta fresca.",
-        image: u("1544145945-f90425340c7e")
+        longDescription:
+          "Preparada al instante con limones recién exprimidos, almíbar ligero de caña, abundante hielo cristalino y hojas maceradas de hierbabuena fresca.",
+        image: u("1544145945-f90425340c7e"),
+        price: 4.5,
+        category: "Bebidas",
+        prepTime: "5 min",
+        calories: 110,
+        servings: "450 ml",
+        tag: "Refrescante",
+        ingredients: [
+          "Limón recién exprimido",
+          "Menta fresca",
+          "Almíbar natural",
+          "Hielo"
+        ],
+        allergens: [],
+        extras: [
+          { id: "ginger", name: "Toque de jengibre fresco", price: 0.75 },
+          { id: "sparkling", name: "Con agua con gas", price: 0.5 }
+        ]
       },
       {
         id: 10,
         name: "Café Helado",
         description:
           "Espresso intenso servido con hielo, leche cremosa y un toque de caramelo.",
-        image: u("1556679343-c7306c1976bc")
+        longDescription:
+          "Doble shot de espresso de grano arábica tostado medio, enfriado al instante sobre hielo, mezclado con leche sedosa y un hilo de caramelo salado artesanal.",
+        image: u("1556679343-c7306c1976bc"),
+        price: 5.25,
+        category: "Bebidas",
+        prepTime: "5 min",
+        calories: 190,
+        servings: "400 ml",
+        ingredients: [
+          "Doble espresso arábica",
+          "Leche cremosa",
+          "Caramelo salado",
+          "Hielo"
+        ],
+        allergens: ["Lácteos"],
+        extras: [
+          { id: "oat-milk", name: "Cambiar a leche de avena", price: 1.0 },
+          { id: "extra-shot", name: "Shot extra de espresso", price: 1.25 }
+        ]
       }
     ]
   }
@@ -128,7 +328,12 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function MenuFood({ categories = defaultCategories, onSelect }: MenuFood) {
+function MenuFood({
+  categories = defaultCategories,
+  onSelect,
+  cartQuantities,
+  hasCartItems = false
+}: MenuFoodProps) {
   const visible = categories.filter((c) => c.foods.length > 0);
 
   const [active, setActive] = useState(visible[0]?.id ?? "");
@@ -247,7 +452,11 @@ function MenuFood({ categories = defaultCategories, onSelect }: MenuFood) {
       </nav>
 
       {/* Secciones */}
-      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 pb-16 pt-6 sm:gap-12 sm:pt-8">
+      <div
+        className={`mx-auto flex max-w-3xl flex-col gap-10 px-4 pt-6 sm:gap-12 sm:pt-8 transition-[padding] duration-300 ${
+          hasCartItems ? "pb-32" : "pb-16"
+        }`}
+      >
         {visible.map((cat) => (
           <section
             key={cat.id}
@@ -284,7 +493,13 @@ function MenuFood({ categories = defaultCategories, onSelect }: MenuFood) {
               />
             </header>
 
-            <CardFood foods={cat.foods} onSelect={onSelect} />
+            <CardFood
+              foods={cat.foods}
+              cartQuantities={cartQuantities}
+              onSelect={(food) =>
+                onSelect?.({ ...food, category: food.category ?? cat.name })
+              }
+            />
           </section>
         ))}
       </div>
